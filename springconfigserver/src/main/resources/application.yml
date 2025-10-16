@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: springconfigserver
+  profiles:
+    active: jdbc
+  datasource:
+    url: jdbc:mysql://localhost:3306/configdb
+    username: ${USER}
+    password: ${PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  cloud:
+    config:
+      server:
+        jdbc:
+          sql: "SELECT prop_key, prop_value FROM properties WHERE application = ? AND profile = ? AND label = ?"
+        default-label: main
+
+server:
+  port: 8888
+encrypt:
+  key: "0E5F2D3A4B6C7981A0B1C2D3E4F5061728394A5B6C7D8E9F001122334455667788"
